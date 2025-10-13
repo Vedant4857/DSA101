@@ -67,7 +67,26 @@ node * kRevLL(node * head,int k){
     head->next = kRevLL(temp,k);
   }
   return prev;
-
+}
+node * merge(node * a,node * b){
+  // base case
+  if(a==NULL){
+    return b;
+  }
+  if(b==NULL){
+    return a;
+  }
+  // otherwise
+  node *c;
+  if(a->data < b->data){
+    c = a;
+    c->next = merge(a->next,b);
+  }
+  else{
+    c = b;
+    c->next = merge(a,b->next);
+  }
+  return c;
 }
 void printlist(node * head){
   while(head!=nullptr){
